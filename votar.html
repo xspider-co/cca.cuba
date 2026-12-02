@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3a0610">
+<title>Creador del Año — Cuba Content Awards</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+body.votacion{min-height:100svh;background:radial-gradient(120% 85% at 50% 0%,#6d0f1c 0%,#3a0610 46%,var(--noche) 100%) fixed}
+body.votacion::before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 18%,rgba(0,0,0,.30) 30%,transparent 44%,rgba(0,0,0,.22) 60%,transparent 74%)}
+.vt{position:relative;max-width:780px;margin:0 auto;padding:clamp(36px,7vh,72px) 6vw 56px;text-align:center}
+.volver{font-style:italic;color:var(--apagado);text-decoration:none;display:inline-block;margin-bottom:22px}
+.volver:hover,.volver:focus-visible{color:var(--ambar)}
+.vt h1{font-size:clamp(52px,12vw,96px)}
+.intro{font-style:italic;color:var(--tenue);max-width:32ch;margin:14px auto 0;font-size:clamp(19px,4.4vw,24px);line-height:1.35}
+.arco{width:min(300px,86vw);margin:28px auto 0;padding:26px 20px 14px;border:1px solid var(--linea);border-radius:50% 50% 0 0 / 70% 70% 0 0;color:var(--tenue)}
+#paso{margin-top:34px}
+.nominados{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(16px,3.5vw,32px);margin-bottom:26px}
+.nom{width:calc(50% - 12px);max-width:190px;background:none;border:0;color:var(--tenue);font:inherit;cursor:pointer;padding:6px;display:flex;flex-direction:column;align-items:center;gap:12px;transition:opacity .3s}
+.foto{width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-family:var(--script);font-size:clamp(54px,12vw,76px);color:var(--sombra);background:radial-gradient(circle at 50% 38%,var(--ambar-claro),var(--ambar) 62%,#d98c3c);box-shadow:0 0 0 1px rgba(255,220,160,.3),0 0 28px rgba(242,179,94,.2);transition:box-shadow .3s,filter .3s}
+.foto img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.75) brightness(.82);transition:filter .3s}
+.nom b{font-size:21px;font-weight:600;color:var(--crema);line-height:1.15}
+.nom small{font-size:15px;font-style:italic;color:var(--apagado);line-height:1.3}
+.nominados:has([aria-checked=true]) .nom:not([aria-checked=true]){opacity:.5}
+.nom[aria-checked=true] .foto,.nom:focus-visible .foto{box-shadow:0 0 0 3px var(--ambar),0 0 64px rgba(242,179,94,.6);outline:none}
+.nom[aria-checked=true] .foto img{filter:none}
+.nom[aria-checked=true] b{color:var(--ambar)}
+.btn{font:inherit;font-weight:600;font-size:19px;margin:5px;padding:14px 34px;border-radius:999px;border:0;cursor:pointer;color:var(--sombra);background:radial-gradient(circle at 50% 30%,var(--ambar-claro),var(--ambar) 70%)}
+.btn.claro{background:var(--crema)}
+.btn.sec{background:none;color:var(--tenue);border:1px solid var(--linea)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn:focus-visible,.campo:focus,.link:focus-visible{outline:2px solid var(--ambar);outline-offset:3px}
+.campo{display:block;margin:0 auto 14px;font:inherit;font-size:20px;text-align:center;width:min(360px,100%);padding:13px 18px;border-radius:999px;border:1px solid var(--linea);background:rgba(0,0,0,.25);color:var(--crema)}
+.msg{font-style:italic;color:var(--tenue);margin:0 auto 18px;max-width:40ch;line-height:1.4}
+.msg.err{color:#ffb3a8}.msg.nota{color:var(--ambar-claro)}
+.gracias{font-family:var(--script);font-size:clamp(38px,9vw,60px);line-height:1.15;color:var(--crema);margin-bottom:12px}
+.link{display:block;margin:16px auto 0;background:none;border:0;color:var(--tenue);font:inherit;font-style:italic;text-decoration:underline;cursor:pointer}
+.aviso{margin:44px auto 0;font-size:15px;font-style:italic;color:var(--apagado);max-width:46ch;line-height:1.45}
+.demo-banner{margin:18px auto 0;padding:8px 16px;border:1px dashed var(--ambar);border-radius:12px;color:var(--ambar-claro);font-style:italic;max-width:44ch}
+</style>
+</head>
+<body class="votacion">
+<main class="vt">
+  <a class="volver" href="index.html">Cuba Content Awards</a>
+  <h1>Creador del Año</h1>
+  <p class="intro">Elige a un creador. Cada persona vota una sola vez y el ganador se anunciará en la gala.</p>
+  <div class="arco"><p id="contador">Votos recibidos: --</p></div>
+  <section id="paso" aria-live="polite"></section>
+  <p class="aviso">Te pedimos verificar tu identidad con Google o con tu correo para reducir los votos duplicados. Lo usamos solo para eso: no se publica ni tu correo ni tu voto, y solo la organización ve el recuento final.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+<script src="votar.js"></script>
+</body>
+</html>
