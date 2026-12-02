@@ -1,6 +1,6 @@
 /* Votación Creador del Año · CCA */
-const SUPABASE_URL = 'PEGA_AQUI_LA_URL_DEL_PROYECTO';
-const SUPABASE_ANON_KEY = 'PEGA_AQUI_LA_CLAVE_ANON'; // clave pública (sb_publishable_... o la anon). NUNCA la secret ni la service_role.
+const SUPABASE_URL = 'https://gysooqetrcerfaqdvjkh.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_77bxdUBtbDizdwpLapIGfA_MlQkG_Jr'; // clave pública (sb_publishable_... o la anon). NUNCA la secret ni la service_role.
 const USAR_CORREO = true;     // código por correo como alternativa a Google (plan gratis de Brevo: 300 al día)
 const TURNSTILE_SITEKEY = ''; // opcional: clave pública de Cloudflare Turnstile
 
