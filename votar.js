@@ -84,9 +84,9 @@ async function calcularHuella() {
   const n = navigator, s = screen, g = glInfo(), ua = n.userAgent;
   const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || '';
   const so = /iPhone|iPad|iPod/.test(ua) ? 'ios' : /Android/.test(ua) ? 'android' : /Windows/.test(ua) ? 'win' : /Mac/.test(ua) ? 'mac' : /Linux/.test(ua) ? 'linux' : 'otro';
-  const mm = q => { try { return matchMedia(q).matches ? 1 : 0; } catch { return 0; } };
-  // hw: rasgos del TELÉFONO que no cambian de un navegador a otro
-  const hw = [so, Math.max(s.width, s.height), Math.min(s.width, s.height), +(window.devicePixelRatio || 1).toFixed(2), n.hardwareConcurrency || 0, s.colorDepth || 0, tz, (n.language || '').split('-')[0], mm('(color-gamut: p3)'), mm('(dynamic-range: high)'), g[1]];
+  // hw: solo rasgos del TELÉFONO que no cambian entre navegadores ni en modo privado.
+  // (GPU, núcleos y colores se quitaron: Safari los oculta o altera en ventana privada.)
+  const hw = [so, Math.max(s.width, s.height), Math.min(s.width, s.height), +(window.devicePixelRatio || 1).toFixed(1), tz, (n.language || '').split('-')[0]];
   // fp: huella completa del NAVEGADOR
   const full = [hw, ua, (n.languages || []).join(','), n.platform || '', new Date().getTimezoneOffset(), n.maxTouchPoints || 0, g, lienzo()];
   return { dev: await sha('dev|' + id), hw: await sha('hw|' + JSON.stringify(hw)), fp: await sha('fp|' + JSON.stringify(full)) };
