@@ -16,7 +16,7 @@ const crypto = require('crypto');
 const SB_URL = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
 const SB_KEY = process.env.SUPABASE_SECRET_KEY || '';
 const SALT = process.env.SECRETO_HASH || '';
-const TURNSTILE_SECRET = process.env.TURNSTILE_SECRET || '0x4AAAAAAGen-08KIzXAQbPYWD_lILUI6dw';
+const TURNSTILE_SECRET = process.env.TURNSTILE_SECRET || '';
 const HOSTS = (process.env.HOSTS_PERMITIDOS || 'ccawards.vercel.app').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
 
 const MIN_MS = 3000;              // un voto antes de 3 s desde que cargó la página se considera robot
