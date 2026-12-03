@@ -46,10 +46,9 @@ body.votacion::before{content:"";position:fixed;inset:0;pointer-events:none;back
   <h1>Creador del Año</h1>
   <p class="intro">Elige a un creador. Cada persona vota una sola vez y el ganador se anunciará en la gala.</p>
   <div class="arco"><p id="contador">Votos recibidos: --</p></div>
-  <section id="paso" aria-live="polite"></section>
-  <p class="aviso">Te pedimos verificar tu identidad con Google o con tu correo para reducir los votos duplicados. Lo usamos solo para eso: no se publica ni tu correo ni tu voto, y solo la organización ve el recuento final.</p>
+  <section id="paso" aria-live="polite"><noscript><p class="msg err">Necesitas activar JavaScript para votar.</p></noscript></section>
+  <p class="aviso">No pedimos cuenta ni correo. Para evitar votos duplicados guardamos, de forma cifrada, una huella técnica de tu dispositivo y de tu conexión. No se publica ningún dato y solo la organización ve el recuento final.</p>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
 <script src="votar.js"></script>
 </body>
 </html>
