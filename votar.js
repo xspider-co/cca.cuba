@@ -88,7 +88,8 @@ async function calcularHuella() {
   // (GPU, núcleos y colores se quitaron: Safari los oculta o altera en ventana privada.)
   const hw = [so, Math.max(s.width, s.height), Math.min(s.width, s.height), +(window.devicePixelRatio || 1).toFixed(1), tz, (n.language || '').split('-')[0]];
   // fp: huella completa del NAVEGADOR
-  const full = [hw, ua, (n.languages || []).join(','), n.platform || '', new Date().getTimezoneOffset(), n.maxTouchPoints || 0, g, lienzo()];
+  // Sin canvas ni GPU: en ventana privada cambian y la huella dejaría de coincidir.
+  const full = [hw, ua, (n.languages || []).join(','), n.platform || '', n.maxTouchPoints || 0];
   return { dev: await sha('dev|' + id), hw: await sha('hw|' + JSON.stringify(hw)), fp: await sha('fp|' + JSON.stringify(full)) };
 }
 
@@ -178,7 +179,7 @@ function elegir(lista) {
   const nota = mensaje('No podrás cambiar tu voto después de confirmarlo.');
   const btn = el('button', { className: 'btn', textContent: 'Elige a un creador', disabled: true });
   const grupo = el('div', { className: 'nominados', role: 'radiogroup', 'aria-label': 'Nominados a Creador del Año' });
-  const trampa = el('input', { type: 'text', name: 'sitio_web', tabIndex: -1, autocomplete: 'off', 'aria-hidden': 'true' }); // campo trampa para robots
+  const trampa = el('input', { type: 'text', name: 'cca_extra', tabIndex: -1, autocomplete: 'off', 'aria-hidden': 'true' }); // campo trampa para robots
   trampa.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;opacity:0';
   const ts = el('div', { id: 'ts' }); ts.style.cssText = 'display:flex;justify-content:center;margin-bottom:14px';
   data.forEach(n => {
