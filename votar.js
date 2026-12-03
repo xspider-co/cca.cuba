@@ -1,6 +1,6 @@
 /* Votación Creador del Año · CCA
    Sin cuentas: huella del dispositivo + comprobación en el servidor (/api/votar). */
-const TURNSTILE_SITEKEY = '0x4AAAAAAGekx3jvHDL_SK0c'; // opcional: clave PÚBLICA (site key) de Cloudflare Turnstile. Si la pones, pon también TURNSTILE_SECRET en Vercel.
+const TURNSTILE_SITEKEY = '0x4AAAAAAGen-zSpT4rIh_F6'; // opcional: clave PÚBLICA (site key) de Cloudflare Turnstile. Si la pones, pon también TURNSTILE_SECRET en Vercel.
 const API = '/api/votar';
 
 const $ = id => document.getElementById(id);
