@@ -62,4 +62,9 @@ h2{font-family:var(--script);font-weight:400;font-size:clamp(40px,8vw,64px);line
 footer{padding:0 6vw 56px;text-align:center;font-size:17px;color:var(--apagado)}
 footer a{color:var(--tenue);text-decoration:none;margin:0 12px}
 footer a:hover,footer a:focus-visible{color:var(--ambar)}
+/* Botón para ir a la votación */
+.votar-wrap{margin-top:clamp(28px,5vh,44px)}
+.btn-votar{display:inline-block;padding:14px 34px;border-radius:999px;font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.2;text-decoration:none;color:var(--sombra);background:radial-gradient(circle at 50% 30%,var(--ambar-claro),var(--ambar) 70%);box-shadow:0 0 44px rgba(242,179,94,.32);transition:box-shadow .3s,transform .3s}
+.btn-votar:hover{box-shadow:0 0 70px rgba(242,179,94,.55);transform:scale(1.04)}
+.btn-votar:focus-visible{outline:2px solid var(--ambar);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.moon{animation:none;opacity:1}.cat.on{transition:none}}
