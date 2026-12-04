@@ -38,6 +38,11 @@ h1{font-family:var(--script);font-weight:400;font-size:clamp(52px,13vw,128px);li
 .btn-votar{display:inline-block;padding:14px 34px;border-radius:999px;font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.2;text-decoration:none;color:var(--sombra);background:radial-gradient(circle at 50% 30%,var(--ambar-claro),var(--ambar) 70%);box-shadow:0 0 44px rgba(242,179,94,.32);transition:box-shadow .3s,transform .3s}
 .btn-votar:hover,.btn-votar:focus-visible{box-shadow:0 0 70px rgba(242,179,94,.55);transform:scale(1.04);outline:none}
 .btn-votar:focus-visible{outline:2px solid var(--ambar);outline-offset:3px}
+.gala-yt{display:flex;flex-direction:column;align-items:center;gap:10px}
+.yt-texto{font-style:italic;font-size:16px;color:var(--apagado)}
+.btn-yt{display:inline-block;padding:6px 16px;border-radius:999px;font-family:var(--serif);font-weight:600;font-size:14px;line-height:1.2;text-decoration:none;color:var(--tenue);border:1px solid var(--linea)}
+.btn-yt:hover,.btn-yt:focus-visible{color:var(--ambar);border-color:var(--ambar);outline:none}
+.btn-yt:focus-visible{outline:2px solid var(--ambar);outline-offset:3px}
 
 /* Categorías */
 .seccion{padding:clamp(64px,12vh,120px) 6vw;text-align:center}
