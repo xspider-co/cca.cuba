@@ -28,7 +28,7 @@ CATEGORIAS.forEach(c=>{
 
 // Cuenta regresiva hasta el inicio del 5 de diciembre (hora de La Habana, -05:00).
 // Cuando se confirme la hora de la gala, cámbiala aquí.
-const OBJETIVO=new Date('2026-12-05T00:00:00-05:00');
+const OBJETIVO=new Date('2026-12-05T20:00:00-05:00');
 const d=document.getElementById('cd-d'),h=document.getElementById('cd-h'),m=document.getElementById('cd-m');
 const p=n=>String(Math.max(0,n)).padStart(2,'0');
 function tick(){
